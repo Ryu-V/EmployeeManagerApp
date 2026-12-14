@@ -1,13 +1,15 @@
-﻿using Microsoft.EntityFrameworkCore;
-using EmployeeManagerApp.Models;
+﻿using EmployeeManagerApp.Models;
+using Microsoft.EntityFrameworkCore;
 
-namespace EmployeeManagerApp.Data
+namespace EmployeeManagerApp.Data;
+
+public class ApplicationDbContext : DbContext
 {
-    public class ApplicationDbContext : DbContext
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
-        {
-        }
-        public DbSet<Employee> Employees { get; set; }
     }
+
+    public DbSet<Equipment> Equipment { get; set; } = default!;
+    public DbSet<Employee> Employees { get; set; } = default!;
 }
